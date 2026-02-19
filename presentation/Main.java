@@ -1,6 +1,7 @@
+package presentation;
 import java.util.Scanner;
 
-import storage.StoreVehicles;
+import Repository.StoreVehicles;
 import domain.EnergyType;
 import domain.Vehicle;
 import services.VehicleService;

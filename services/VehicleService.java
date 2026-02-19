@@ -1,9 +1,10 @@
 package services;
 
 import java.util.*;
+
+import Repository.VehicleStoreStructure;
 import domain.*;
 import factory.VehicleFactory;
-import storage.VehicleStoreStructure;
 
 public class VehicleService {
     public VehicleStoreStructure vehicleRecords;

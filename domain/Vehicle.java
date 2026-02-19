@@ -3,19 +3,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Vehicle {
-    private String vehicleId;
+    private String id;
     private String brand;
     private String model;
     private int year;
     private EnergyType energyType;
    protected List<VehicleOperation> operations=new ArrayList<>();
 
-    public Vehicle(String vehicleId,
+    public Vehicle(String id,
      String brand,
      String model,
      int year,
      EnergyType energyType){
-        this.vehicleId=vehicleId;
+        this.id=id;
         this.brand=brand;
         this.model=model;
         this.year=year;
@@ -23,11 +23,11 @@ public abstract class Vehicle {
      }  
 
      public String getVehicleId(){
-        return vehicleId;
+        return id;
      }
 
      public String getVehicleDetails(){
-        return "Id: "+vehicleId+
+        return "Id: "+id+
         ", Brand: "+brand+
         ", Model: "+model+
         ", Year: "+year+
