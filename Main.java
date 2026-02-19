@@ -29,7 +29,9 @@ public class Main {
                         case 1:
                             System.out.println("Enter vehicle id: ");
                             String id=sc.next();
-                            service.getVehicle(id);
+                            Vehicle v=service.getVehicle(id);
+                            if(v!=null) System.out.println(v.getVehicleDetails());
+                            else System.out.println("No vehicle found");
                             break;
                         case 2:
                             service.displayAllVehicles();
@@ -43,10 +45,10 @@ public class Main {
                     String id=sc.next();
                     Vehicle v=service.getVehicle(id);
                     if(v!=null){
-                        System.out.println("1. Start vehicle");
-                        System.out.println("2. Perform special Operation");
+                        v.initializeOperations();
+                        v.showOperations();
                         int option1=sc.nextInt();
-                        service.performOperation(v,option1);
+                        v.executeOperation(option1-1);
                     }
                     else{
                         System.out.println("Vehicle Not found");
@@ -60,7 +62,7 @@ public class Main {
         System.out.println("1. Bike");
         System.out.println("2. Car");
         System.out.println("3. Truck");
-        System.out.println("4. ThreeWheeler");
+        System.out.println("4. Three wheeler");
 
         int typeChoice=sc.nextInt();
 

@@ -7,12 +7,35 @@ public class Truck extends FourWheeler{
     }
 
     @Override
-    public void start(){
-        System.out.println("Truck Started");
-    }
+    public void initializeOperations(){
+        operations.add(
+            new VehicleOperation() {
+                @Override
+                public String getName(){
+                    return "Start";
+                }
 
-    @Override
-    public void specialOperation(){
-        System.out.println("Truck loading Cargo");
+                @Override
+                public void execute(){
+                    System.out.println("Bike Started Successfully");
+                }
+            }
+        );
+
+        operations.add(
+            new VehicleOperation() {
+                @Override
+                public String getName(){
+                    return "Load Cargo";
+                }
+
+                @Override
+                public void execute(){
+                    System.out.println("Loaded cargo successfully");
+                }
+            }
+        );
+
+
     }
 }

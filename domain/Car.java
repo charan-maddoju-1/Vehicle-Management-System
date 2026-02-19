@@ -7,12 +7,35 @@ public class Car extends FourWheeler{
     }
 
     @Override
-    public void start(){
-        System.out.println("Car Started");
-    }
+    public void initializeOperations(){
+        operations.add(
+            new VehicleOperation() {
+                @Override
+                public String getName(){
+                    return "Start";
+                }
 
-    @Override
-    public void specialOperation(){
-        System.out.println("Car trunk Opened");
+                @Override
+                public void execute(){
+                    System.out.println("Car Started Successfully");
+                }
+            }
+        );
+
+        operations.add(
+            new VehicleOperation() {
+                @Override
+                public String getName(){
+                    return "Open back door";
+                }
+
+                @Override
+                public void execute(){
+                    System.out.println("Back door opened Successfully");
+                }
+            }
+        );
+
+
     }
 }

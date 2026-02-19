@@ -5,13 +5,36 @@ public class ThreeWheeler extends Vehicle {
     } 
     
     @Override
-    public void start(){
-        System.out.println("Three Wheeler Started");
-    }
+    public void initializeOperations(){
+        operations.add(
+            new VehicleOperation() {
+                @Override
+                public String getName(){
+                    return "Start";
+                }
 
-    @Override
-    public void specialOperation(){
-        System.out.println("Three Wheeler carrying passengers");
+                @Override
+                public void execute(){
+                    System.out.println("Three wheeler Started Successfully");
+                }
+            }
+        );
+
+        operations.add(
+            new VehicleOperation() {
+                @Override
+                public String getName(){
+                    return "Enable meter";
+                }
+
+                @Override
+                public void execute(){
+                    System.out.println("Enabled meter Successfully");
+                }
+            }
+        );
+
+
     }
     
 }

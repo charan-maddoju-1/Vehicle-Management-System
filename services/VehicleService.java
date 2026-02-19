@@ -39,22 +39,7 @@ public class VehicleService {
 
     public Vehicle getVehicle(String id){
         Vehicle v=vehicleRecords.findById(id);
-        if(v!=null) System.out.println(v.getVehicleDetails());
         return v;
-    }
-
-    public void performOperation(Vehicle v,int choice){
-        switch(choice){
-            case 1:
-                v.start();
-                break;
-            case 2:
-                v.specialOperation();
-                break;
-            default:
-                System.out.println("Invalid Choice");
-                break;
-        }
     }
 
 }

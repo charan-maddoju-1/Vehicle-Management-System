@@ -7,12 +7,35 @@ public class Bike extends TwoWheeler {
     }
 
     @Override
-    public void start(){
-        System.out.println("Bike Started");
-    }
+    public void initializeOperations(){
+        operations.add(
+            new VehicleOperation() {
+                @Override
+                public String getName(){
+                    return "Start";
+                }
 
-    @Override
-    public void specialOperation(){
-        System.out.println("Bike performing ");
+                @Override
+                public void execute(){
+                    System.out.println("Bike Started Successfully");
+                }
+            }
+        );
+
+        operations.add(
+            new VehicleOperation() {
+                @Override
+                public String getName(){
+                    return "Enable head lights";
+                }
+
+                @Override
+                public void execute(){
+                    System.out.println("Enabled head lights Successfully");
+                }
+            }
+        );
+
+
     }
 }
